@@ -15,9 +15,9 @@ export class AuthService{
     }
     async createAccount({email, password, name}){
         try{
-           const userAccount = await this.account.create(ID.unique(), email, password, id);
+           // Fixed 4th argument: 'name' instead of 'ID'
+           const userAccount = await this.account.create(ID.unique(), email, password, name);
            if(userAccount){
-               //Call Another Method
                 return this.login({email, password})
            }
            else{
@@ -30,7 +30,8 @@ export class AuthService{
 
     async login({email, password}){
         try{
-            return await this.account.createEmailSession(email, password);
+            // Fixed method name: createEmailPasswordSession
+            return await this.account.createEmailPasswordSession(email, password);
         }
         catch(error) {
             throw error;
